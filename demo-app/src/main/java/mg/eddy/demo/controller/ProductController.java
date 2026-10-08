@@ -4,6 +4,7 @@ import java.util.List;
 
 import mg.eddy.annotation.Json;
 import mg.eddy.demo.model.Product;
+import mg.eddy.demo.model.ProductForm;
 import mg.eddy.demo.service.ProductService;
 import mg.eddy.annotation.MyController;
 import mg.eddy.annotation.URLAnnotation;
@@ -49,5 +50,14 @@ public class ProductController {
                 .add("title", "Sprint 7 — Paramètres injectés")
                 .add("message", customerName + " a demandé " + quantity
                         + " article(s), pour un total de " + String.format("%.2f", total) + " €.");
+    }
+
+    @URLAnnotation(value = "/products/bind", httpMethod = HTTPMethod.POST)
+    public ModelView bind(ProductForm product) {
+        String availability = product.isAvailable() ? "disponible" : "indisponible";
+        return new ModelView("status/success.jsp")
+                .add("title", "Sprint 7 Bis — Objet injecté")
+                .add("message", product.getName() + " (" + product.getCategory() + ") coûte "
+                        + String.format("%.2f", product.getPrice()) + " € et est " + availability + ".");
     }
 }
