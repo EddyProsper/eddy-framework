@@ -138,6 +138,19 @@ input:focus {
     outline: 3px solid rgba(36, 87, 214, 0.14);
 }
 
+.checkbox-field {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    align-self: end;
+    min-height: 42px;
+}
+
+.checkbox-field input {
+    width: 18px;
+    min-height: 18px;
+    accent-color: #2457d6;
+}
+
 button, .button-link {
     display: inline-flex;
     align-items: center;

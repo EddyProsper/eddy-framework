@@ -72,4 +72,22 @@ class DemoFrameworkTest {
         assertTrue(modelView.getValue("message").toString().contains("37,50")
                 || modelView.getValue("message").toString().contains("37.50"));
     }
+
+    @Test
+    void instantiatesAndBindsAnObjectParameter() throws Exception {
+        URLProcessor processor = new URLProcessor();
+        processor.processAnnotatedClass(ProductController.class);
+        Map<String, String[]> parameters = new HashMap<>();
+        parameters.put("name", new String[] {"Clavier mécanique"});
+        parameters.put("category", new String[] {"Périphériques"});
+        parameters.put("price", new String[] {"89.90"});
+        parameters.put("available", new String[] {"true"});
+
+        ModelView result = (ModelView) processor.executeRequest(
+                new URLKey("/products/bind", HTTPMethod.POST), parameters);
+
+        assertEquals("status/success.jsp", result.getDestination());
+        assertTrue(result.getValue("message").toString().contains("Clavier mécanique"));
+        assertTrue(result.getValue("message").toString().contains("disponible"));
+    }
 }

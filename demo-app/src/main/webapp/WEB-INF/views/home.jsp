@@ -53,6 +53,27 @@
         <button type="submit">Calculer le total</button>
     </form>
 
+    <form method="post" action="${pageContext.request.contextPath}/products/bind" class="post-test">
+        <h2>Sprint 7 Bis — Injection d’objet</h2>
+        <p>Le framework construit automatiquement un <code>ProductForm</code> depuis les champs HTTP.</p>
+        <div class="form-grid">
+            <label>Produit
+                <input type="text" name="name" value="Clavier mécanique" required>
+            </label>
+            <label>Catégorie
+                <input type="text" name="category" value="Périphériques" required>
+            </label>
+            <label>Prix
+                <input type="number" name="price" value="89.90" min="0" step="0.01" required>
+            </label>
+            <label class="checkbox-field">
+                <input type="checkbox" name="available" value="true" checked>
+                Produit disponible
+            </label>
+        </div>
+        <button type="submit">Créer l’objet produit</button>
+    </form>
+
     <form method="post" action="${pageContext.request.contextPath}/products/create" class="post-test">
         <h2>Test de la route POST</h2>
         <p>Le framework actuel ne lie pas encore les champs du formulaire, mais il distingue GET et POST.</p>
