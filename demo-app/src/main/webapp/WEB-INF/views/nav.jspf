@@ -1,0 +1,26 @@
+<%@ page pageEncoding="UTF-8" import="mg.eddy.demo.model.Account,mg.eddy.demo.service.Html" %>
+<% Account current = (Account) request.getAttribute("account"); %>
+<header class="topbar">
+    <a class="brand" href="${pageContext.request.contextPath}/">
+        <span class="brand-icon">&#10035;</span>
+        <span>Eddy <em>Sant&eacute;</em>
+        </span>
+    </a>
+    <nav>
+        <a href="${pageContext.request.contextPath}/">Accueil</a>
+        <a href="${pageContext.request.contextPath}/consultations">Consultations</a>
+        <% if (current.isDoctor()) { %>
+        <a href="${pageContext.request.contextPath}/patients">Patients</a>
+        <a href="${pageContext.request.contextPath}/medicaments">M&eacute;dicaments</a>
+        <% } %>
+        <a href="${pageContext.request.contextPath}/profil">Profil</a>
+    </nav>
+    <div class="session">
+        <span class="session-name">
+            <%= Html.escape(current.getDisplayName()) %>
+        </span>
+        <form method="post" action="${pageContext.request.contextPath}/logout">
+            <button class="text-button">Sortir &#8599;</button>
+        </form>
+    </div>
+</header>

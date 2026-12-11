@@ -5,14 +5,23 @@ import java.lang.reflect.Parameter;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Map;
+import javax.servlet.http.HttpServletRequest;
 
 public class MethodParameterBinder {
     public Object[] bind(Method method, Map<String, String[]> requestParameters) {
+        return bind(method, requestParameters, null);
+    }
+
+    public Object[] bind(Method method, Map<String, String[]> requestParameters, HttpServletRequest request) {
         Parameter[] parameters = method.getParameters();
         Object[] arguments = new Object[parameters.length];
 
         for (int index = 0; index < parameters.length; index++) {
             Parameter parameter = parameters[index];
+            if (parameter.getType() == HttpServletRequest.class) {
+                arguments[index] = request;
+                continue;
+            }
             if (!parameter.isNamePresent()) {
                 throw new ParameterBindingException(
                         "Le nom du paramètre Java n'est pas disponible. Compilez avec l'option -parameters.");

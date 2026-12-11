@@ -21,6 +21,7 @@ import mg.eddy.mapping.HTTPMethod;
 import mg.eddy.mapping.URLKey;
 import mg.eddy.mapping.URLProcessor;
 import mg.eddy.util.ModelView;
+import mg.eddy.util.RedirectView;
 import mg.eddy.util.ScanUtil;
 
 public class FrontController extends HttpServlet {
@@ -81,10 +82,12 @@ public class FrontController extends HttpServlet {
             HTTPMethod method = HTTPMethod.buildHTTPMethod(request.getMethod());
             URLKey key = new URLKey(url, method);
 
-            Object result = urlProcessor.executeRequest(key, request.getParameterMap());
+            Object result = urlProcessor.executeRequest(key, request.getParameterMap(), request);
             
             if (urlProcessor.isAPIRequest(key) || urlProcessor.isJsonRequest(key)) {
                 sendJSONResponse(response, result);
+            } else if (result instanceof RedirectView) {
+                response.sendRedirect(request.getContextPath() + ((RedirectView) result).getPath());
             } else if (result instanceof ModelView) {
                 renderModelView(request, response, (ModelView) result);
             } else {
